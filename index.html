@@ -833,6 +833,8 @@ new MutationObserver(()=>schedule()).observe(document.documentElement,{attribute
 /* ---------- démarrage ---------- */
 async function boot(){
   render();
+  /* restes de l'ancienne synchro en ligne (session, file d'envoi) : à effacer avant d'ouvrir le stockage */
+  try{['ss-auth','ss-queue','ss-synced'].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{db=await SolarStore.open()}catch(e){console.error(e);db=null}
   if(!db){S.err='nodb';render();return}
   const sub=(col,key)=>db.collection(col).onSnapshot(snap=>{
